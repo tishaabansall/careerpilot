@@ -1,0 +1,54 @@
+services:
+  - type: web
+    name: careerpilot-jobgraph
+    runtime: docker
+    dockerfilePath: ./jobgraph/Dockerfile
+    dockerContext: ./jobgraph
+    plan: free
+    envVars:
+      - key: JOBGRAPH_API_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: careerpilot-db
+          property: connectionString
+
+  - type: web
+    name: careerpilot-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: careerpilot-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: careerpilot-redis
+          property: connectionString
+      - key: JOBGRAPH_URL
+        fromService:
+          type: web
+          name: careerpilot-jobgraph
+          property: hostport
+      - key: JOBGRAPH_API_KEY
+        fromService:
+          type: web
+          name: careerpilot-jobgraph
+          envVarKey: JOBGRAPH_API_KEY
+
+  - type: redis
+    name: careerpilot-redis
+    plan: free
+    ipAllowList: []
+
+databases:
+  - name: careerpilot-db
+    plan: free
+    databaseName: careerpilot
+    user: careerpilot
