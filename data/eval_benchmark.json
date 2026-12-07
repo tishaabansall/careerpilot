@@ -1,0 +1,73 @@
+{
+  "retrieval_queries": [
+    {
+      "id": "q1",
+      "query": "AI engineering internship RAG LLM embeddings Python Bangalore",
+      "filters": {"location": "Bangalore", "job_type": "Internship"},
+      "expected_title_keywords": ["ai", "llm", "generative ai", "nlp"],
+      "expected_skills": ["python", "llm", "rag"]
+    },
+    {
+      "id": "q2",
+      "query": "FastAPI PostgreSQL backend internship Python REST API",
+      "filters": {"job_type": "Internship"},
+      "expected_title_keywords": ["backend", "python", "api", "software"],
+      "expected_skills": ["python", "fastapi", "sql"]
+    },
+    {
+      "id": "q3",
+      "query": "React TypeScript Tailwind frontend full stack developer",
+      "filters": {},
+      "expected_title_keywords": ["frontend", "full stack", "react", "product"],
+      "expected_skills": ["react", "typescript"]
+    },
+    {
+      "id": "q4",
+      "query": "Data science internship Pandas NumPy Scikit-Learn SQL",
+      "filters": {"job_type": "Internship"},
+      "expected_title_keywords": ["data", "analytics", "ml"],
+      "expected_skills": ["python", "sql", "pandas"]
+    },
+    {
+      "id": "q5",
+      "query": "Machine learning NLP engineer PyTorch Hugging Face",
+      "filters": {},
+      "expected_title_keywords": ["machine learning", "nlp", "ai"],
+      "expected_skills": ["python", "pytorch"]
+    }
+  ],
+  "resume_cases": [
+    {
+      "id": "r1",
+      "text": "Aarav Sharma\nB.Tech in Mathematics and Computing\nNational Institute of Technology\n2027\nSkills: Python, SQL, FastAPI, PyTorch, RAG, LangChain, Docker\nProjects:\nSemantic Job Search Engine using pgvector and Python\nExperience:\nAI Engineering Intern at TechLab",
+      "expected_skills": ["python", "sql", "fastapi", "pytorch", "rag", "langchain", "docker"],
+      "expected_degree": "B.Tech",
+      "expected_level": "Internship"
+    },
+    {
+      "id": "r2",
+      "text": "Priya Nair\nB.E. in Computer Science\nAnna University\n2026\nSkills: React, TypeScript, JavaScript, Tailwind CSS, PostgreSQL, Git\nProjects:\nSaaS Analytics Dashboard in React and TypeScript\nExperience:\nFrontend Intern at WebWorks",
+      "expected_skills": ["react", "typescript", "javascript", "tailwind css", "postgresql", "git"],
+      "expected_degree": "B.E.",
+      "expected_level": "Internship"
+    }
+  ],
+  "agent_cases": [
+    {
+      "id": "a1",
+      "prompt": "Find AI engineering internships in Bangalore",
+      "expected_tools": ["get_user_memory", "search_jobs"]
+    },
+    {
+      "id": "a2",
+      "prompt": "Remember that I don't want unpaid internships",
+      "expected_tools": ["get_user_memory", "recommend_jobs"],
+      "expect_memory_update": true
+    },
+    {
+      "id": "a3",
+      "prompt": "What skills am I missing for an AI internship?",
+      "expected_tools": ["get_user_memory", "analyze_skill_gap"]
+    }
+  ]
+}
